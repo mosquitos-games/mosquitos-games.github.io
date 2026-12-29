@@ -1,6 +1,302 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0;url=./dust-rift/">
-<title>Mosquitos Games · Dust Rift</title></head>
-<body><a href="./dust-rift/">Jouer à Dust Rift</a></body></html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mosquitos Games — Jeux en ligne</title>
+    <meta
+      name="description"
+      content="Choisis ton jeu et lance une partie dans ton navigateur. Rallye avec Dust Rift, football avec Orbital Strikers ou conduite libre avec Nightshift."
+    />
+    <link rel="icon" href="hub/mark.svg" />
+    <link
+      rel="preload"
+      href="hub/title.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: Barlow;
+        src: url(hub/title.woff2) format("woff2");
+        font-style: italic;
+        font-weight: 900;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b0c14;
+        color: white;
+        font:
+          16px system-ui,
+          sans-serif;
+      }
+      header {
+        height: clamp(78px, 11svh, 108px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 3.2vw;
+      }
+      h1,
+      h2 {
+        font:
+          italic 900 1em/1 Barlow,
+          sans-serif;
+        margin: 0;
+        text-transform: uppercase;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        font-size: clamp(24px, 2.4vw, 36px);
+        gap: 0.36em;
+      }
+      h1 img {
+        width: 1.55em;
+      }
+      h1 span {
+        color: #ffdf50;
+      }
+      button {
+        color: white;
+        border: 1px solid #525461;
+        background: transparent;
+        cursor: pointer;
+        padding: 0 20px;
+        height: 44px;
+        font: 650 15px system-ui;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border-radius: 24px;
+      }
+      button svg {
+        width: 21px;
+        color: #ffdf50;
+      }
+      button:hover {
+        background: #282936;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        min-height: max(490px, calc(100svh - clamp(78px, 11svh, 108px)));
+        padding: 0 6px 6px;
+      }
+      a {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        text-align: center;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-direction: column;
+        padding: 0 8px clamp(36px, 6svh, 88px);
+        background: #121420;
+        container-type: inline-size;
+      }
+      a img,
+      a:before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+        z-index: -2;
+      }
+      a:before {
+        content: "";
+        z-index: -1;
+        background: linear-gradient(
+          transparent 42%,
+          rgba(6, 7, 17, 0.21) 54%,
+          rgba(6, 7, 17, 0.9) 84%,
+          #080913
+        );
+      }
+      a img {
+        transition: transform 0.5s ease;
+      }
+      h2 {
+        font-size: min(15cqw, 9svh);
+        text-shadow: 0 4px 12px #070914aa;
+        white-space: nowrap;
+      }
+      a:nth-child(2) h2 {
+        font-size: min(11.9cqw, 7.2svh);
+      }
+      p {
+        font-size: clamp(15px, 3.8cqw, 20px);
+        margin: 10px 0 clamp(20px, 3.6svh, 40px);
+        font-weight: 500;
+      }
+      b {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        background: var(--ink);
+        color: #0b0c14;
+        font-size: 18px;
+        border-radius: 8px;
+        width: min(180px, 75%);
+        height: 54px;
+      }
+      b:before {
+        content: "";
+        border: 8px solid transparent;
+        border-left: 13px solid;
+        width: 0;
+        margin-right: -7px;
+      }
+      :focus-visible {
+        outline: 4px solid #fff;
+        outline-offset: -5px;
+      }
+      button:focus-visible {
+        outline-offset: 3px;
+      }
+      a:is(:hover, :focus-visible) img {
+        transform: scale(1.055);
+      }
+      a:is(:hover, :focus-visible) b {
+        background: white;
+      }
+      @media (max-width: 740px) {
+        header {
+          height: 70px;
+          padding: 0 14px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        button {
+          font-size: 14px;
+          padding: 0 12px;
+          gap: 6px;
+        }
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: repeat(3, 1fr);
+          min-height: max(630px, calc(100svh - 70px));
+        }
+        a {
+          align-items: flex-start;
+          justify-content: center;
+          padding: 0 5vw;
+        }
+        a img {
+          object-position: center 42%;
+          width: 73%;
+          left: 27%;
+        }
+        a:before {
+          background: linear-gradient(
+            90deg,
+            #090b17 28%,
+            #090b1799 50%,
+            transparent 78%
+          );
+        }
+        h2,
+        a:nth-child(2) h2 {
+          font-size: clamp(30px, 8vw, 52px);
+        }
+        p {
+          font-size: 14px;
+          margin: 6px 0 18px;
+        }
+        b {
+          height: 44px;
+          width: 118px;
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 740px) {
+        a:nth-child(2) img {object-position: center 26%}
+        a:nth-child(3) p {max-width: 16ch}
+      }
+      @media (max-width: 370px) {
+        h1 {
+          font-size: 18px;
+        }
+        button {
+          padding: 0 8px;
+        }
+        header {
+          padding: 0 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        a img {
+          transition: none;
+        }
+        a:is(:hover, :focus-visible) img {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <img src="hub/mark.svg" alt="" /><strong
+          >Mosquitos <span>Games</span></strong
+        >
+      </h1>
+      <button type="button" hidden style="display: none">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"
+          /></svg
+        >Au hasard
+      </button>
+    </header>
+    <main aria-label="Choisis ton jeu">
+      <a href="./dust-rift/" style="--ink: #ffb34e"
+        ><img src="hub/0.webp" alt="" />
+        <h2>Dust Rift</h2>
+        <p>Rallye tout-terrain</p>
+        <b>Jouer</b></a
+      >
+      <a href="./orbital-strikers/" style="--ink: #60e5ff"
+        ><img src="hub/1.webp" alt="" />
+        <h2>Orbital Strikers</h2>
+        <p>Football arcade</p>
+        <b>Jouer</b></a
+      >
+      <a href="./nightshift/" style="--ink: #ff88c9"
+        ><img src="hub/2.webp" alt="" />
+        <h2>Nightshift</h2>
+        <p>Conduite en monde ouvert</p>
+        <b>Jouer</b></a
+      >
+    </main>
+    <script>
+      const random = document.querySelector("button");
+      const games = document.querySelectorAll("main a");
+      random.onclick = () =>
+        games[Math.floor(Math.random() * games.length)].click();
+      random.hidden = false;
+      random.style.removeProperty("display");
+    </script>
+  </body>
+</html>
